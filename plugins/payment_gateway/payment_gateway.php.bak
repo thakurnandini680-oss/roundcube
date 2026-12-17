@@ -1,0 +1,46 @@
+<?php
+
+class payment_gateway extends rcube_plugin
+{
+    public $task = 'mail';
+
+    public function init()
+    {
+        $this->register_task('payment_gateway');
+
+        $this->add_hook('startup', [$this, 'startup']);
+
+        $this->register_action('index', [$this, 'action']);
+        $this->register_action('pay', [$this, 'process_payment']);
+    }
+
+    public function startup($args)
+    {
+        $this->add_button([
+            'command' => 'switch-task',
+            'prop' => 'payment_gateway',
+            'class' => 'button-payment',
+            'classsel' => 'button-payment button-selected',
+            'label' => 'Payments',
+            'type' => 'link'
+        ], 'taskbar');
+
+        return $args;
+    }
+
+    public function action()
+    {
+        $rcmail = rcmail::get_instance();
+
+        $rcmail->output->set_pagetitle('Payment Gateway');
+
+        $rcmail->output->send('payment_gateway.payment');
+    }
+
+    public function process_payment()
+    {
+        include __DIR__ . '/payment.php';
+
+        $this->action();
+    }
+}

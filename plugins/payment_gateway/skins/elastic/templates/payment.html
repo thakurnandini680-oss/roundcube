@@ -1,0 +1,31 @@
+<div style="max-width:650px;margin:40px auto;padding:30px;background:#fff;border-radius:12px;box-shadow:0 2px 15px #ddd;">
+
+    <h2 style="color:#263b80;">Payment Gateway</h2>
+    <p>Roundcube Demo Payment Portal</p>
+
+    <form action="./?_task=payment_gateway&_action=pay" method="post">
+
+        <label>Customer Name</label>
+        <input type="text" name="customer_name" required
+        style="width:100%;padding:12px;margin:10px 0;">
+
+        <label>Amount (INR)</label>
+        <input type="number" name="amount" min="1" step="0.01" required
+        style="width:100%;padding:12px;margin:10px 0;">
+
+        <label>Payment Method</label>
+        <select name="payment_method" required
+        style="width:100%;padding:12px;margin:10px 0;">
+            <option value="UPI">UPI</option>
+            <option value="Card">Credit / Debit Card</option>
+            <option value="Net Banking">Net Banking</option>
+        </select>
+
+        <button type="submit"
+        style="background:#263b80;color:white;padding:12px 30px;border:0;border-radius:6px;cursor:pointer;">
+            Pay Now
+        </button>
+
+    </form>
+
+</div>

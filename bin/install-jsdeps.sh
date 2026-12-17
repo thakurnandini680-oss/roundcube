@@ -34,9 +34,8 @@ $SOURCES = json_decode(file_get_contents($cfgfile), true);
 if (empty($SOURCES['dependencies'])) {
     rcube::raise_error("Failed to read dependencies list from {$cfgfile}", false, true);
 }
-
-$CURL = trim(shell_exec('which curl'));
-$WGET = trim(shell_exec('which wget'));
+$CURL = 'curl.exe';
+$WGET = '';
 
 if (($CACHEDIR = getenv('CACHEDIR')) && is_writable($CACHEDIR)) {
     // use $CACHEDIR
@@ -120,7 +119,7 @@ function fetch_from_source($package, $useCache = true, &$filetype = null)
         echo "Fetching {$url}\n";
 
         if ($CURL) {
-            exec(sprintf('%s -L -s %s -o %s', $CURL, escapeshellarg($url), $cache_file), $out, $retval);
+            exec(sprintf('%s -L -s %s -o %s', $CURL, escapeshellarg($url), escapeshellarg($cache_file)), $out, $retval);
         } else {
             exec(sprintf('%s -q %s -O %s', $WGET, escapeshellarg($url), $cache_file), $out, $retval);
         }
@@ -133,7 +132,7 @@ function fetch_from_source($package, $useCache = true, &$filetype = null)
             rcube::raise_error("Fetching failed. Using Github API on {$url}");
 
             if ($CURL) {
-                exec(sprintf('%s -L -H %s -s %s -o %s', $CURL, escapeshellarg($header), escapeshellarg($url), $cache_file), $out, $retval);
+                exec(sprintf('%s -L -H %s -s %s -o %s', $CURL, escapeshellarg($header), escapeshellarg($url), escapeshellarg($cache_file)), $out, $retval);
             } else {
                 exec(sprintf('%s --header %s -q %s -O %s', $WGET, escapeshellarg($header), escapeshellarg($url), $cache_file), $out, $retval);
             }
